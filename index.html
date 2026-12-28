@@ -240,9 +240,7 @@ const N=$('#num'),E=$('#exp'),V=$('#cvv'),G=$('#gw'),O=$('#out');
 window.onerror=m=>O.innerHTML='<span class=no>⚠ Error: '+m+'</span>';
 const toast=(m,c)=>{const q=$('#qh');q.innerHTML=`<span class="${c||'m'}">${m}</span>`;clearTimeout(toast.t);toast.t=setTimeout(()=>q.innerHTML='',3200)};
 function gate(){$('#gate').hidden=0;$('#app').style.opacity=.25;
- $('#seed').innerHTML=DATA.keys.length?`<span style=color:#0ff8>${DATA.keys.length} keys en el sistema</span><br>`+
-  DATA.keys.slice(0,2).map(r=>`<span data-k="${r.k}" style="cursor:pointer;color:#0ff">${r.k}</span> <span style="color:#f0f9">(${PLANS[r.plan].n})</span>`).join(' · ')
-  :'sin keys · genera desde ⚙ Admin';}
+ $('#seed').textContent='Ingresa tu access key para continuar.';}
 function enter(){$('#gate').hidden=1;$('#app').style.opacity=1;applyPlan();topbar();paint()}
 function topbar(){const c=cap(),r=CUR;$('#planTxt').textContent=c.n;
  $('#planPill').style.color=c.c;$('#planPill').style.borderColor=c.c+'66';
@@ -393,7 +391,6 @@ function login(v){const r=find(v);if(!r)return{ok:0,msg:'key no encontrada'};
  CUR=r;localStorage.setItem('nccp.sess.v2',r.k);return{ok:1,r}}
 $('#act').onclick=tryKey;
 $('#ki').onkeydown=e=>e.key=='Enter'&&tryKey();
-$('#seed').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){$('#ki').value=k;tryKey()}};
 $('#outBtn').onclick=()=>{localStorage.removeItem('nccp.sess.v2');CUR=null;gate();$('#ki').value=''};
 $('#planPill').onclick=()=>{plGrid();$('#plm').hidden=0};
 $('#plc').onclick=()=>$('#plm').hidden=1;
