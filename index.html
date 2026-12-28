@@ -155,7 +155,7 @@ th{font:9px system-ui;letter-spacing:2px;color:#0ff9;text-transform:uppercase}
 <div class=ov id=adm hidden><div class="pnl wide">
  <div class=ah><div class=pt>⚙ Panel Admin</div><button class=ghost id=aclose>✕</button></div>
  <div id=alog>
-  <div class=f><label>Admin password</label><input id=apw type=password placeholder="••••••"></div>
+  <div class=f><label for=apw>Admin password</label><input id=apw type=password placeholder="Escribe la contraseña" autocomplete=current-password autocapitalize=off spellcheck=false></div>
   <div class=err id=ae></div>
   <div class=btns style="justify-content:center"><button id=ain>Entrar</button></div>
  </div>
@@ -399,7 +399,7 @@ $('#planPill').onclick=()=>{plGrid();$('#plm').hidden=0};
 $('#plc').onclick=()=>$('#plm').hidden=1;
 
 /* ══ 8. ADMIN ══ */
-$('#admBtn').onclick=$('#ga').onclick=()=>{$('#adm').hidden=0;$('#apanel').hidden=!ADMO;$('#alog').hidden=ADMO;if(ADMO)aAll()};
+$('#admBtn').onclick=$('#ga').onclick=()=>{$('#adm').hidden=0;$('#apanel').hidden=!ADMO;$('#alog').hidden=ADMO;if(ADMO)aAll();else $('#apw').focus()};
 $('#aclose').onclick=()=>$('#adm').hidden=1;
 $('#ain').onclick=()=>{const v=$('#apw').value;
  if(hp(v)!==CFG.pw)return $('#ae').textContent='✖ password incorrecta';
