@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang=es><head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1"><title>◈ Neon Card Checker Pro</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;padding:26px 14px;color:#dff;font:14px/1.6 "Segoe UI",system-ui,sans-serif;background:#06010f;
+background-image:radial-gradient(600px 320px at 10% -5%,#3a0d5c66,transparent),radial-gradient(520px 300px at 92% 8%,#0b3b5c66,transparent)}
+.c{max-width:960px;margin:auto}
+h1{text-align:center;font-size:23px;letter-spacing:5px;color:#0ff;text-shadow:0 0 8px #0ff,0 0 26px #0ff8,0 0 60px #0ff5}
+.sub{text-align:center;color:#f0f9;font:10px/1.6 system-ui;letter-spacing:3px;text-transform:uppercase;margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1.05fr;gap:16px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.box{background:#0b0620cc;border:1px solid #0ff3;border-radius:16px;padding:18px;box-shadow:0 0 18px #0ff2,inset 0 0 24px #f0f1}
+label{display:block;font:10px/1.6 system-ui;letter-spacing:2px;color:#0ffb;text-transform:uppercase;margin-bottom:5px}
+input,select{width:100%;padding:11px 13px;border-radius:11px;background:#0a0518;border:1px solid #f0f3;color:#dff;font:14px Consolas,monospace;outline:none}
+input:focus,select:focus{border-color:#0ff;box-shadow:0 0 12px #0ff5}option{background:#0a0518}
+.f{margin-bottom:11px}.r{display:flex;gap:10px}.hint{font:11px Consolas,monospace;min-height:16px}
+.tg{display:flex;align-items:center;gap:7px;font:12px system-ui;color:#8fa;letter-spacing:0;text-transform:none;margin:0;cursor:pointer}
+.tg input{width:auto;accent-color:#0ff}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 15px;font:600 13px system-ui;color:#06010f;background:linear-gradient(90deg,#0ff,#f0f);box-shadow:0 0 14px #0ff6;transition:.15s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 22px #f0f8}
+button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.6)}
+button:disabled:hover{transform:none;box-shadow:none}
+.ghost{background:none;color:#0ff;border:1px solid #0ff5;box-shadow:none}
+.btns{display:flex;gap:9px;flex-wrap:wrap}
+.out{font:12.5px/2 Consolas,monospace;background:#050110;border:1px solid #f0f2;border-radius:12px;padding:15px;min-height:320px;white-space:pre-wrap;overflow:auto;box-shadow:inset 0 0 30px #0ff1}
+.hd{color:#f0f;text-shadow:0 0 8px #f0f9}.k{color:#7d8}.a{color:#0ff7}.m{color:#9ff}
+.ok{color:#3f9;text-shadow:0 0 8px #3f98}.no{color:#f5a;text-shadow:0 0 8px #f5a8}.v{color:#dff}
+.bar{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden;margin:12px 0 8px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ff,#f0f);box-shadow:0 0 12px #0ff;transition:width .12s linear}
+.log{font:12px/1.9 Consolas,monospace;color:#9cf}.log b{color:#3f9;font-weight:400}
+.spin{display:inline-block;animation:sp 1s linear infinite;color:#0ff}@keyframes sp{to{transform:rotate(360deg)}}
+.clock{font:11px Consolas,monospace;color:#f0f9;letter-spacing:2px}
+.st{display:flex;gap:9px;margin-top:13px;text-align:center}
+.st div{flex:1;padding:9px;border-radius:12px;background:#0b0620cc;border:1px solid #0ff2}
+.st b{display:block;font-size:19px;color:#0ff;text-shadow:0 0 10px #0ff8}.st span{font:9px/1.6 system-ui;letter-spacing:2px;color:#889}
+table{width:100%;border-collapse:collapse;font:12px Consolas,monospace}
+td,th{padding:7px;border-bottom:1px solid #ffffff14;text-align:left}
+th{font:9px system-ui;letter-spacing:2px;color:#0ff9;text-transform:uppercase}
+.mini{font:10px/1.7 Consolas,monospace;color:#0ff8;letter-spacing:1px}
+/* ── topbar / membresía ── */
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.who{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.pill{display:flex;gap:6px;align-items:center;padding:6px 11px;border-radius:99px;background:#0b0620cc;border:1px solid #0ff4;font:11px Consolas,monospace;color:#0ff;cursor:pointer;user-select:none}
+.pill.s{cursor:default;color:#f0f9;border-color:#f0f3}.pill b{color:#fff;font-weight:400}
+.dot{width:7px;height:7px;border-radius:99px;background:#3f9;box-shadow:0 0 8px #3f9}
+.qbw{flex:1 0 100%}.qbb{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-top:8px}
+.qbb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ff,#f0f);box-shadow:0 0 10px #0ff;transition:width .3s}
+.qbt{font:10px Consolas,monospace;color:#8fa;letter-spacing:1px;margin-top:4px}
+/* ── overlays ── */
+.ov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;background:#04010cef;backdrop-filter:blur(9px)}
+.ov[hidden]{display:none}
+.pnl{width:100%;max-width:520px;background:#0b0620f5;border:1px solid #0ff4;border-radius:18px;padding:22px;box-shadow:0 0 40px #0ff3,inset 0 0 40px #f0f1}
+.pnl.wide{max-width:940px}
+.pt{font:600 15px system-ui;letter-spacing:3px;color:#0ff;text-shadow:0 0 12px #0ff9;text-transform:uppercase}
+.ps{text-align:center;font:11px/1.7 system-ui;color:#9ab;margin:4px 0 16px}
+.err{color:#f5a;font:11px Consolas,monospace;min-height:16px;text-align:center}
+/* ── admin ── */
+.ah{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.ah .ghost{padding:6px 11px;font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:none;color:#0ff8;border:1px solid #0ff3;box-shadow:none;padding:8px 12px;font-size:11px}
+.tabs button:hover{transform:none}.tabs button.on{color:#06010f;background:linear-gradient(90deg,#0ff,#f0f);border-color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:16px}
+.cards div{padding:10px;border-radius:12px;background:#0a0518;border:1px solid #0ff2;text-align:center}
+.cards b{display:block;font:18px Consolas,monospace;color:#0ff;text-shadow:0 0 10px #0ff8}
+.cards span{font:9px system-ui;letter-spacing:1.5px;color:#889;text-transform:uppercase}
+.tw{max-height:44vh;overflow:auto;border:1px solid #ffffff14;border-radius:12px}
+.tw table{font:11.5px Consolas,monospace}.tw td,.tw th{padding:6px 8px;white-space:nowrap}
+.tw tbody tr:hover{background:#0ff1}
+.acts button{padding:2px 6px;font-size:11px;background:none;border:1px solid #0ff3;color:#0ff;box-shadow:none;border-radius:8px;margin-right:3px}
+.acts button:hover{transform:none;box-shadow:0 0 10px #0ff6}.acts button.d{border-color:#f5a6;color:#f5a}
+.filt{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.filt input,.filt select{flex:1;min-width:110px;padding:8px 10px;font-size:12px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.plan{padding:14px;border-radius:14px;background:#0a0518;border:1px solid #0ff2;text-align:center}
+.plan.on{border-color:#f0f;box-shadow:0 0 22px #f0f5}
+.plan h3{font:600 13px system-ui;letter-spacing:2px;margin-bottom:6px}
+.plan p{font:11px/1.9 Consolas,monospace;color:#9cf}.plan .pr{font:13px Consolas,monospace;color:#0ff;margin-top:6px}
+.row2{display:flex;gap:9px}.row2>*{flex:1;min-width:0}
+.hintc{font:10.5px/1.8 Consolas,monospace;color:#0ff8}
+#gout{min-height:auto;max-height:180px;color:#0ff}
+</style></head><body>
+<div class=c id=app>
+ <div class=top>
+  <div class=who>
+   <span class=pill id=planPill><span class=dot></span> <b id=planTxt>TRIAL</b></span>
+   <span class=pill s>🔑 <b id=keyTxt>--------</b></span>
+   <span class=pill s>⏳ <b id=expTxt>--</b></span>
+  </div>
+  <div class=who><span class=pill id=admBtn>⚙ ADMIN</span><span class=pill id=outBtn>⇥ salir</span></div>
+  <div class=qbw><div class=qbb><i id=qb></i></div><div class=qbt id=qt>checks hoy: 0</div></div>
+ </div>
+ <h1>◈ NEON CARD CHECKER PRO ◈</h1><p class=sub>luhn gate · bin real · cuentas ia · multi gateway</p>
+ <div class=grid>
+  <div class=box>
+   <div class=f><label>Número de tarjeta</label><input id=num inputmode=numeric autocomplete=off placeholder="4466 2106 0173 3367"><div class=hint id=lh>Luhn: --</div></div>
+   <div class="r f"><div style=flex:1><label>MM | AAAA</label><input id=exp placeholder="10|2031"><div class=hint id=eh>Vence: --</div></div>
+   <div style=flex:1><label>CVV</label><input id=cvv inputmode=numeric placeholder="389"></div></div>
+   <div class=f><label>Pasarela / Servicio</label><select id=gw>
+    <option data-plan="Premium Individual" data-cyc="Monthly" data-price="11.99">🎵 Spotify · Premium Individual · $11.99/mes</option>
+    <option data-plan="Standard 1080p" data-cyc="Monthly" data-price="15.49">🎬 Netflix · Standard 1080p · $15.49/mes</option>
+    <option data-plan="Premium" data-cyc="Monthly" data-price="13.99">▶️ YouTube · Premium · $13.99/mes</option>
+    <option data-plan="Standard con Ads" data-cyc="Monthly" data-price="7.99">✨ Disney+ · Standard Ads · $7.99/mes</option>
+    <option data-plan="Plus" data-cyc="Monthly" data-price="20.00">🤖 ChatGPT · Plus · $20.00/mes</option>
+    <option data-plan="CC All Apps" data-cyc="Annual" data-price="239.88">🎨 Adobe · CC All Apps · $239.88/año</option>
+    <option data-plan="Prime Membership" data-cyc="Monthly" data-price="14.99">📦 Amazon · Prime · $14.99/mes</option>
+    <option data-plan="Nitro" data-cyc="Monthly" data-price="9.99">🎮 Discord · Nitro · $9.99/mes</option>
+    <option data-plan="iCloud+ 2TB" data-cyc="Monthly" data-price="9.99">☁️ iCloud+ · 2TB · $9.99/mes</option>
+    <option data-plan="Canva Pro" data-cyc="Monthly" data-price="12.99">🖌️ Canva · Pro · $12.99/mes</option>
+    <option data-plan="Guest Booking" data-cyc="One-time" data-price="89.00">🏠 Airbnb · Booking · $89.00</option>
+    <option data-plan="Game Pass Ultimate" data-cyc="Monthly" data-price="16.99">🕹️ Xbox · Game Pass Ultimate · $16.99/mes</option>
+    <option data-plan="Professional" data-cyc="Monthly" data-price="15.00">🧩 Figma · Professional · $15.00/mes</option>
+    <option data-plan="Uber One" data-cyc="Monthly" data-price="9.99">🚗 Uber One · Membership · $9.99/mes</option>
+    <option data-plan="Standard con Ads" data-cyc="Monthly" data-price="16.99">📺 HBO Max · Standard Ads · $16.99/mes</option>
+    <option data-plan="Mega Fan" data-cyc="Monthly" data-price="7.99">🍙 Crunchyroll · Mega Fan · $7.99/mes</option>
+   </select></div>
+   <div class="r f"><div style=flex:1><label>País de la tarjeta</label><select id=cc></select></div>
+   <div style=flex:1><label>Duración del chequeo</label><select id=spd>
+    <option value=5>⚡ Turbo · 5s</option><option value=20>🕒 Normal · 20s</option>
+    <option value=60 selected>🐢 Ultra Real · 60s</option></select></div></div>
+   <div class=f><label>Checked by</label><input id=by value="@UNRESTRICTED"></div>
+   <div class=f style="display:flex;gap:16px"><label class=tg><input type=checkbox id=rk> Modo realista</label><label class=tg><input type=checkbox id=mk checked> Enmascarar</label></div>
+   <div class=btns><button id=go>⚡ Chequear</button><button class=ghost id=gd>🎲 Generar</button><button class=ghost id=sk>⏭ Saltar</button><button class=ghost id=ms>🌐 Todas</button></div>
+   <div class=hint id=qh></div>
+   <p class=mini style="margin-top:10px">pruebas: 446621… 🇺🇸 · 522471… 🇨🇴 · 353011… 🇯🇵 · 222300… 🇬🇧 · 340000… 🇺🇸 · 539912… 🇧🇷</p>
+  </div>
+  <div class=box>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <label style=margin:0>Respuesta</label>
+    <div style="display:flex;gap:6px"><button class=ghost id=csv style="padding:6px 11px;font-size:11px">⬇ CSV</button>
+    <button class=ghost id=cp style="padding:6px 11px;font-size:11px">📋 Copiar</button></div></div>
+   <div class=out id=out></div>
+   <div class=st><div><b id=t1>0</b><span>CHECKS</span></div><div><b id=t2>0</b><span>OK</span></div><div><b id=t3>0</b><span>DECLINED</span></div><div><b id=t4>0%</b><span>RATE</span></div></div>
+   <div id=tb style="margin-top:14px"></div>
+  </div></div></div>
+
+<!-- ── GATE ── -->
+<div class=ov id=gate hidden><div class=pnl>
+ <div class=pt style=text-align:center>◈ Neon Card Checker Pro</div>
+ <div class=ps>ingresa tu <b style=color:#0ff>ACCESS KEY</b></div>
+ <div class=f><label>Access Key</label><input id=ki autocomplete=off placeholder="NCCP-XXXX-XXXX"></div>
+ <div class=err id=ge></div>
+ <div class=btns style="justify-content:center"><button id=act>⚡ Activar</button><button class=ghost id=ga>⚙ Admin</button></div>
+ <p class=hintc style="margin-top:14px;text-align:center" id=seed></p>
+</div></div>
+
+<!-- ── PLANES ── -->
+<div class=ov id=plm hidden><div class="pnl wide">
+ <div class=ah><div class=pt>✦ Membresías</div><button class=ghost id=plc>✕</button></div>
+ <div class=plans id=plgrid></div>
+ <p class=hintc style="margin-top:12px;text-align:center">para cambiar de plan pide una key nueva al admin · tu key actual sigue activa</p>
+</div></div>
+
+<!-- ── ADMIN ── -->
+<div class=ov id=adm hidden><div class="pnl wide">
+ <div class=ah><div class=pt>⚙ Panel Admin</div><button class=ghost id=aclose>✕</button></div>
+ <div id=alog>
+  <div class=f><label>Admin password</label><input id=apw type=password placeholder="••••••"></div>
+  <div class=err id=ae></div>
+  <div class=btns style="justify-content:center"><button id=ain>Entrar</button></div>
+ </div>
+ <div id=apanel hidden>
+  <div class=cards id=acards></div>
+  <div class=tabs>
+   <button data-t=gen class=on>🎟 Generar</button><button data-t=keys>🔑 Keys</button><button data-t=set>⚙ Ajustes</button>
+  </div>
+  <section id=tab-gen>
+   <div class="r2 row2" style="margin-bottom:11px">
+    <div><label>Cantidad</label><select id=gq><option>1</option><option selected>5</option><option>10</option><option>25</option><option>50</option></select></div>
+    <div><label>Plan</label><select id=gp><option value=trial>TRIAL</option><option value=pro selected>PRO</option><option value=elite>ELITE</option><option value=life>LIFETIME</option></select></div></div>
+   <div class=row2 style="margin-bottom:11px">
+    <div><label>Duración</label><select id=gdy><option value=7>7 días</option><option value=30 selected>30 días</option><option value=90>90 días</option><option value=365>1 año</option><option value=-1>Vitalicia</option></select></div>
+    <div><label>Prefijo</label><input id=gpre value=NCCP maxlength=6></div></div>
+   <div class=f><label>Propietario / nota (opcional)</label><input id=gown placeholder="@cliente · tienda · id"></div>
+   <div class=btns><button id=ggo>🎟 Generar keys</button><button class=ghost id=gcp>📋 Copiar</button><button class=ghost id=gdwn>⬇ CSV</button></div>
+   <div class=out id=gout></div>
+  </section>
+  <section id=tab-keys hidden>
+   <div class=filt><input id=fq placeholder="buscar key / owner"><select id=fp><option value="">todos los planes</option><option value=trial>TRIAL</option><option value=pro>PRO</option><option value=elite>ELITE</option><option value=life>LIFETIME</option></select>
+   <select id=fs><option value="">todos</option><option value=active>activas</option><option value=expired>expiradas</option><option value=revoked>revocadas</option></select></div>
+   <div class=tw id=ktbl></div>
+   <div class=btns style="margin-top:10px;justify-content:flex-end">
+    <button class=ghost id=rex>🧹 Limpiar revocadas</button><button class=ghost id=expj>⬇ JSON</button><button class=ghost id=expc>⬇ CSV</button></div>
+  </section>
+  <section id=tab-set hidden>
+   <div class=row2 style="margin-bottom:11px"><div><label>Nueva password admin</label><input id=npw type=password placeholder="vacío = igual"></div>
+   <div><label>Prefix por defecto</label><input id=npre value=NCCP maxlength=6></div></div>
+   <div class=f><label>Checks máx por key (0 = ∞)</label><input id=nmu type=number value=0></div>
+   <div class=btns><button id=sset>💾 Guardar</button><button class=ghost id=sdemo>🎲 Semillar demo</button><button class=ghost id=sreset>🧨 Reset DB</button></div>
+   <p class=hintc style="margin-top:12px" id=sinfo></p>
+  </section>
+ </div>
+</div></div>
+
+<script>
+/* ══ 0. helpers ══ */
+const $=s=>document.querySelector(s),D=s=>(s+'').replace(/\D/g,'');
+const fmt=ms=>{const s=ms/1000|0;return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const canon=s=>(s+'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const DAY=864e5,today=()=>new Date().toISOString().slice(0,10);
+const CS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const rid=n=>{const a=new Uint8Array(n);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*256|0);let s='';for(let i=0;i<n;i++)s+=CS[a[i]%CS.length];return s};
+const dl=(n,c,t)=>{const b=new Blob([c],{type:t}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+const hh=s=>{let x=2166136261;for(const c of String(s))x=Math.imul(x^c.charCodeAt(0),16777619);return x>>>0};
+const hp=s=>hh('nccp|'+s).toString(16);
+
+/* ══ 1. PLANES ══ */
+const PLANS={
+ trial:{n:'TRIAL',c:'#8fa',checks:15,gw:5,max:20,real:0,csv:0,batch:0,price:'Gratis'},
+ pro:{n:'PRO',c:'#0ff',checks:300,gw:8,max:60,real:1,csv:1,batch:1,price:'$4.99 / mes'},
+ elite:{n:'ELITE',c:'#f0f',checks:3000,gw:99,max:60,real:1,csv:1,batch:1,price:'$9.99 / mes'},
+ life:{n:'LIFETIME',c:'#fc6',checks:-1,gw:99,max:60,real:1,csv:1,batch:1,price:'$49 única vez'}};
+const FEAT={trial:['15 checks / día','5 gateways','máx. 20s por chequeo','solo modo básico'],
+ pro:['300 checks / día','8 gateways','modo realista','export CSV','chequeo múltiple'],
+ elite:['3000 checks / día','todos los gateways','modo realista','export CSV','chequeo múltiple','prioridad en soporte'],
+ life:['checks ilimitados','todos los gateways','modo realista','export CSV','acceso de por vida']};
+
+/* ══ 2. STORE (local ⇄ REST) ══ */
+const LS={async load(){return JSON.parse(localStorage.getItem('nccp.db.v2'))},async save(d){localStorage.setItem('nccp.db.v2',JSON.stringify(d))},
+ async cfg(){return JSON.parse(localStorage.getItem('nccp.cfg.v2'))},async setcfg(c){localStorage.setItem('nccp.cfg.v2',JSON.stringify(c))}};
+const API={base:'',async load(){return(await fetch(API.base+'/api/db')).json()},async save(d){return(await fetch(API.base+'/api/db',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})).json()},
+ async cfg(){return(await fetch(API.base+'/api/cfg')).json()},async setcfg(c){return(await fetch(API.base+'/api/cfg',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)})).json()}};
+let Store=LS,DATA=null,CFG=null,CUR=null,ADMO=0,HIST=[];
+
+/* ══ 3. KEYS ══ */
+const mkKey=(plan,owner,days,prefix)=>{
+ const p=((prefix||(CFG&&CFG.prefix)||'NCCP')+'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)||'NCCP';
+ let k;do{k=p+'-'+rid(4)+'-'+rid(4)}while(DATA.keys.some(x=>x.k===k));
+ return{k,plan,owner:owner||'',status:'active',uses:0,maxUses:(CFG&&CFG.maxUses)||0,created:Date.now(),expires:days<0?0:Date.now()+days*DAY}};
+const find=k=>DATA.keys.find(x=>canon(x.k)===canon(k));
+const state=r=>r.status==='revoked'?'revoked':(r.expires&&Date.now()>r.expires?'expired':'active');
+const cap=()=>PLANS[(CUR&&CUR.plan)||'trial'];
+const daysLeft=r=>!r||!r.expires?1e5:Math.ceil((r.expires-Date.now())/DAY);
+const save=()=>Store.save(DATA),savecfg=()=>Store.setcfg(CFG);
+const qUse=()=>{const t=today(),u=DATA.usage[CUR.k]||(DATA.usage[CUR.k]={d:t,n:0});if(u.d!==t){u.d=t;u.n=0}return u};
+const qn=()=>{const u=DATA.usage[CUR.k];return u&&u.d===today()?u.n:0};
+
+/* ══ 4. AUTH / UI DE PLAN ══ */
+const N=$('#num'),E=$('#exp'),V=$('#cvv'),G=$('#gw'),O=$('#out');
+window.onerror=m=>O.innerHTML='<span class=no>⚠ Error: '+m+'</span>';
+const toast=(m,c)=>{const q=$('#qh');q.innerHTML=`<span class="${c||'m'}">${m}</span>`;clearTimeout(toast.t);toast.t=setTimeout(()=>q.innerHTML='',3200)};
+function gate(){$('#gate').hidden=0;$('#app').style.opacity=.25;
+ $('#seed').innerHTML=DATA.keys.length?`<span style=color:#0ff8>${DATA.keys.length} keys en el sistema</span><br>`+
+  DATA.keys.slice(0,2).map(r=>`<span data-k="${r.k}" style="cursor:pointer;color:#0ff">${r.k}</span> <span style="color:#f0f9">(${PLANS[r.plan].n})</span>`).join(' · ')
+  :'sin keys · genera desde ⚙ Admin';}
+function enter(){$('#gate').hidden=1;$('#app').style.opacity=1;applyPlan();topbar();paint()}
+function topbar(){const c=cap(),r=CUR;$('#planTxt').textContent=c.n;
+ $('#planPill').style.color=c.c;$('#planPill').style.borderColor=c.c+'66';
+ $('#keyTxt').textContent=r.k.slice(0,-4)+'••••';
+ $('#expTxt').textContent=r.expires?daysLeft(r)+'d restantes':'sin vencimiento';
+ const n=qn(),mx=c.checks;$('#qb').style.width=mx<0?'100%':Math.min(100,n/mx*100)+'%';
+ $('#qt').textContent=mx<0?`checks hoy: ${n} · ilimitado ✦`:`checks hoy: ${n} / ${mx}`+(n/mx>.8?' ⚠':'')}
+function applyPlan(){const c=cap();
+ [...G.options].forEach((o,i)=>{const lk=i>=c.gw;o.disabled=lk;o.textContent=o.textContent.replace(/ 🔒$/,'')+(lk?' 🔒':'')});
+ if(G.selectedIndex>=c.gw)G.selectedIndex=Math.max(0,c.gw-1);
+ const so=[...$('#spd').options];so.forEach(o=>{const lk=+o.value>c.max;o.disabled=lk;o.textContent=o.textContent.replace(/ 🔒$/,'')+(lk?' 🔒':'')});
+ const sp=$('#spd');if(sp.selectedOptions[0].disabled)sp.value=String(so.filter(o=>!o.disabled).pop().value);
+ const rk=$('#rk');rk.disabled=!c.real;rk.parentNode.style.opacity=c.real?1:.45;rk.parentNode.lastChild.textContent=' Modo realista'+(c.real?'':' 🔒');
+ $('#ms').disabled=!c.batch;$('#csv').hidden=!c.csv;}
+function plGrid(){$('#plgrid').innerHTML=Object.entries(PLANS).map(([id,p])=>`<div class="plan${CUR&&CUR.plan===id?' on':''}">
+ <h3 style="color:${p.c}">${p.n}</h3><p>${FEAT[id].map(f=>'· '+f).join('<br>')}</p><div class=pr>${p.price}</div>
+ ${CUR&&CUR.plan===id?'<div class=mini style="margin-top:8px">★ TU PLAN</div>':''}</div>`).join('')}
+
+/* ══ 5. MOTOR DEL CHECKER (original) ══ */
+const luhn=s=>{let t=0,a=0;for(let i=s.length-1;i>=0;i--){let v=+s[i];if(a&&(v*=2)>9)v-=9;t+=v;a^=1}return s.length>2&&t%10==0};
+const cd=s=>{let t=0,a=0;for(let i=s.length-1;i>=0;i--){let v=+s[i];if(a&&(v*=2)>9)v-=9;t+=v;a^=1}return(10-t%10)%10};
+const fl=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
+const brand=s=>/^4/.test(s)?'VISA':/^(5[1-5]|2[2-7])/.test(s)?'MASTERCARD':/^3[47]/.test(s)?'AMEX':/^(6011|64[4-9]|65)/.test(s)?'DISCOVER':/^62/.test(s)?'UNIONPAY':/^35/.test(s)?'JCB':/^(5[6-9]|06)/.test(s)?'MAESTRO':'CARD';
+const BIN=[['446621','VISA · BUSINESS','Elevations CU','US'],['411111','VISA · CLASSIC','JPMorgan Chase','US'],
+['402400','VISA · CLASSIC','Walgreen CU','US'],['491676','VISA · SIGNATURE','Chase','US'],['400551','VISA · PLATINUM','Bank of America','US'],
+['455678','VISA · GOLD','RBC','CA'],['457182','VISA · PLATINUM','BBVA México','MX'],
+['555555','MASTERCARD · WORLD','Deutsche Bank','DE'],['545454','MASTERCARD · STANDARD','Wells Fargo','US'],
+['522471','MASTERCARD · STANDARD','Bancolombia','CO'],['539912','MASTERCARD · DEBIT','Itaú Unibanco','BR'],
+['222300','MASTERCARD · DEBIT','Monzo','GB'],['272099','MASTERCARD · STANDARD','Barclays','GB'],
+['340000','AMEX · PLATINUM','American Express','US'],['378282','AMEX · PLATINUM','American Express','US'],
+['601111','DISCOVER · ITIN','Discover Bank','US'],['636297','MAESTRO','Santander','ES'],['621226','UNIONPAY','ICBC','CN'],['353011','JCB','MUFG','JP']];
+const CN={US:'United States',GB:'United Kingdom',CA:'Canada',MX:'Mexico',BR:'Brazil',ES:'Spain',DE:'Germany',FR:'France',IT:'Italy',NL:'Netherlands',PT:'Portugal',AR:'Argentina',CL:'Chile',CO:'Colombia',PE:'Peru',AU:'Australia',JP:'Japan',IN:'India',ZA:'South Africa',CN:'China'};
+const REG={US:[['JPMorgan Chase','New York'],['Bank of America','Charlotte'],['Wells Fargo','Sioux Falls'],['Chase','Columbus'],['Capital One','McLean'],['US Bank','Minneapolis'],['Truist','Atlanta'],['PNC','Pittsburgh']],
+GB:[['Barclays','London'],['HSBC','London'],['Lloyds','Leeds'],['NatWest','Edinburgh'],['Starling','London'],['Monzo','London']],
+CA:[['RBC','Toronto'],['TD Bank','Toronto'],['Scotiabank','Toronto'],['BMO','Vancouver'],['CIBC','Ottawa']],
+MX:[['BBVA México','CDMX'],['Banorte','Monterrey'],['Santander México','CDMX'],['Citibanamex','CDMX']],
+BR:[['Itaú Unibanco','São Paulo'],['Bradesco','Osasco'],['Nubank','São Paulo'],['Santander Brasil','São Paulo']],
+ES:[['Banco Santander','Madrid'],['BBVA España','Madrid'],['CaixaBank','Valencia'],['Sabadell','Barcelona']],
+DE:[['Deutsche Bank','Frankfurt'],['Commerzbank','Köln'],['N26','Berlin'],['ING Germany','Hamburg']],
+FR:[['BNP Paribas','Paris'],['Société Générale','Paris'],['Crédit Agricole','Lyon'],['Qonto','Paris']],
+IT:[['Intesa Sanpaolo','Milán'],['UniCredit','Milán'],['Banca Sella','Turín']],
+NL:[['ABN AMRO','Ámsterdam'],['ING','Róterdam'],['bunq','Ámsterdam']],PT:[['Millennium BCP','Lisboa'],['CGD','Lisboa']],
+AR:[['Banco Galicia','Buenos Aires'],['BBVA Argentina','Buenos Aires'],['Naranja X','Córdoba']],
+CL:[['Banco de Chile','Santiago'],['Santander Chile','Santiago'],['Mercado Pago','Santiago']],
+CO:[['Bancolombia','Medellín'],['Davivienda','Bogotá'],['Nu Colombia','Bogotá']],PE:[['BCP','Lima'],['BBVA Perú','Lima'],['Interbank','Lima']],
+AU:[['CommBank','Sydney'],['ANZ','Melbourne'],['NAB','Sydney']],JP:[['MUFG','Tokio'],['Mizuho','Tokio'],['Sumitomo Mitsui','Osaka'],['PayPay Bank','Tokio']],
+IN:[['HDFC Bank','Mumbai'],['ICICI Bank','Mumbai'],['Axis Bank','Bengaluru'],['SBI','Nueva Delhi']],
+ZA:[['Standard Bank','Johannesburg'],['Capitec','Stellenbosch'],['FNB','Pretoria']],
+CN:[['ICBC','Pekín'],['China Merchants','Shenzhen'],['CMB','Shenzhen']]};
+const W={VISA:['US','US','US','US','GB','CA','MX','BR','ES','DE','FR'],MASTERCARD:['US','US','GB','DE','FR','CA','BR','ES','MX','CO'],AMEX:['US','US','GB','CA','MX','JP'],DISCOVER:['US','US','CA'],UNIONPAY:['CN','CN','US'],JCB:['JP','US','GB'],MAESTRO:['ES','DE','NL','BR','PT']};
+function resolveBin(x,fcc){const h=hh(x);
+ if(!x||x.length<3)return{brand:'--',bank:'--',city:'',cc:'US',known:1};
+ if(fcc&&fcc!='A'){const l=REG[fcc],e=l[h%l.length];return{brand:brand(x),bank:e[0],city:e[1],cc:fcc,known:1}}
+ for(const r of BIN)if(x.startsWith(r[0]))return{brand:r[1],bank:r[2],cc:r[3],city:'',known:1};
+ const br=brand(x),pool=W[br]||W.VISA,cc=pool[h%pool.length],l=REG[cc],e=l[(h>>>7)%l.length];
+ return{brand:br+' · EST.',bank:e[0],city:e[1],cc,known:0}}
+const Y=new Date().getFullYear(),C=Y-Y%100;
+const pdate=s=>{const t=D(s);if(t.length<4)return null;const m=+t.slice(0,2);let y=+t.slice(2);
+ if(y<100)y+=(y<Y%100?C+100:C);return m>=1&&m<=12&&y>1900?{m,y}:null};
+const A1=['nova','luna','atlas','vega','orion','echo','astra','onyx','iris','raven','kairo','quasar','ember','zenith','solace','pixel','drift','helio','lyra','nyx'];
+const A2=['fox','wolf','star','byte','hawk','crow','wave','lynx','mint','spark','quartz','pixel','drift','raven','storm'];
+const DM=['gmail.com','outlook.com','proton.me','fastmail.com','icloud.com','mail.com'];
+function account(x,plan,gw){const s=hh(x+'|'+plan+gw);
+ const u=A1[s%A1.length]+'.'+A2[(s>>>6)%A2.length]+(100+s%900),em=u+'@'+DM[(s>>>12)%DM.length];
+ const UP='ABCDEFGHJKLMNPQRSTUVWXYZ',LO='abcdefghijkmnopqrstuvwxyz',SG='!@#$%&*?';
+ const g=n=>{const t=hh(x+plan+gw+n);return UP[t%26]+LO[(t>>>5)%26]+(t%10)+SG[(t>>>9)%SG.length]};
+ return{u,em,pw:[g(1),g(2),g(3)].join('').slice(0,12),id:'usr_'+hh(x+gw+plan).toString(36).slice(0,7).toUpperCase()}}
+function analyze(i){const x=D(N.value),op=G.options[i<0?G.selectedIndex:i],P=+op.dataset.price;
+ const R={st:0,step:9,gw:op.text.split('·')[0].trim(),plan:op.dataset.plan,cyc:op.dataset.cyc,price:P,b:resolveBin(x,$('#cc').value)};
+ if(x.length<13)return R.msg='Card Number Required',R.step=0,R;
+ if(!luhn(x))return R.msg='Card Declined (Invalid Luhn)',R.step=1,R;
+ if(D(V.value).length<3)return R.msg='Card Declined (Invalid CVV)',R.step=2,R;
+ const p=pdate(E.value);if(!p)return R.msg='Card Declined (Invalid Expiry)',R.step=2,R;
+ const nw=new Date();if(new Date(p.y,p.m,0,23,59)<nw)return R.msg='Card Declined (Expired)',R.step=2,R;
+ R.acc=account(x,R.plan,R.gw);
+ if($('#rk').checked&&hh(x+R.gw)%4==0)return R.msg=['Insufficient Funds','Do Not Honor (Issuer)','Restricted Card','Expired Card'][hh(x)%4],R.step=6,R;
+ R.st=1;R.msg='Suscripción activada ✅';R.tax=+(P*.08).toFixed(2);R.tot=+(P*1.08).toFixed(2);
+ R.ref='txn_'+hh(x+R.gw+R.plan).toString(36).slice(0,8).toUpperCase();R.tr=hh(x)%4;
+ R.ip=(20+hh(x)%220)+'.'+(hh(x)>>>8)%255+'.'+(hh(x)>>>16)%255;return R}
+const FLOW=t=>[['Validando formato de tarjeta',3],['Verificando Luhn',2],['Consultando BIN ante el emisor',6],['Abriendo túnel proxy',5],['Handshake TLS con '+t,12],['Desafío 3-D Secure',14],['Autorización del emisor',24],['Creando cuenta en '+t,18],['Capturando cargo',12],['Sellando recibo digital',4]];
+let LAST=null,REV=0,skip=0,T0=0,TOT=0,BUSY=0;
+const tick=ms=>{const t=performance.now();return new Promise(res=>{const id=setInterval(()=>{const c=$('#ck');
+ if(c)c.textContent=fmt(Math.min(performance.now()-T0,TOT))+' / '+fmt(TOT);
+ if(skip||performance.now()-t>=ms){clearInterval(id);res()}},60)})};
+async function run(){const R=analyze(-1),secs=+$('#spd').value||60;LAST=R;skip=0;REV=0;T0=performance.now();TOT=secs*1000;
+ const steps=FLOW(R.gw),w=steps.reduce((a,s)=>a+s[1],0);
+ O.innerHTML='<div class=hd>◀️➖➖➖ CHECKER EN CURSO ➖➖➖▶️</div><div class=log id=lg></div><div class=bar><i id=pb></i></div><div class=clock id=ck>00:00 / '+fmt(TOT)+'</div>';
+ const lg=$('#lg'),pb=$('#pb');
+ for(let i=0;i<steps.length;i++){const[label,wt]=steps[i];
+  lg.innerHTML+='<div><span class=spin>◌</span> '+label+'…</div>';await tick(Math.round(TOT*wt/w));
+  lg.lastElementChild.innerHTML='<b>✔</b> '+label;pb.style.width=(i+1)/steps.length*100+'%';
+  if(!R.st&&i>=R.step){lg.innerHTML+='<div class=no>✖ '+R.msg+'</div>';break}}
+ $('#ck')&&($('#ck').textContent=fmt(performance.now()-T0)+' / '+fmt(TOT));paint()}
+const L=(k,v,c)=>`<div><span class=k>👦 ${k}</span><span class=a> ➡️ </span><span class="${c||'v'}">${v}</span></div>`,H=t=>`<div class=hd>◀️➖➖➖ ${t} ➖➖➖▶️</div>`;
+function paint(){const R=LAST;if(!R)return;const x=D(N.value),b=R.b,ok=R.st==1,mk=$('#mk').checked&&x.length>10,cr=!!cap().real;
+ const card=mk?x.slice(0,6)+'•'.repeat(Math.max(0,x.length-10))+x.slice(-4):x;
+ let s=H('RESPONSE')+L('Card',card||'--')+L('Status',ok?'Approved ✅':'Declined ❌',ok?'ok':'no')+L('Result',R.msg,ok?'ok':'no')+L('Gateway',R.gw+(ok?' | Charged ⭐️':' | Attempted'));
+ if(ok)s+=H('SUBSCRIPTION')+L('Plan',R.plan)+L('Billing',R.cyc)+L('Amount','$'+R.price.toFixed(2)+' USD')+L('Tax (8%)','$'+R.tax.toFixed(2))+L('Total Charged','$'+R.tot.toFixed(2),'ok')+L('Transaction',R.ref)+L('Renewal',R.cyc=='Annual'?'Auto-renew yearly':'Auto-renew 30 days');
+ if(R.acc)s+=H('CUENTA (IA)')+L('Account ID',R.acc.id)+L('Owner',cr?R.acc.u:'<span class=m>🔒 PRO</span>')+L('Email',cr&&REV?R.acc.em:'<span class=m>oculto 🤖</span>')+L('Password',cr&&REV?R.acc.pw:'<span class=m>••••••••••••</span>')+L('Credenciales',cr?'<span id=rv style="cursor:pointer;color:#0ff">👁 '+(REV?'ocultar':'ver cuenta')+'</span>':'<span class=m>🔒 desde PRO</span>');
+ s+=H('BIN')+L('Bin',x.slice(0,6)||'--')+L('Brand',b.brand)+L('Bank',b.bank+(b.city?' · '+b.city:''))+L('Country',(CN[b.cc]||b.cc)+' '+fl(b.cc))+(b.known?'':L('BIN Source','estimado por marca 🤖','m'))
+ +H('SESSION')+L('Proxy',(R.ip||'Live ✅')+' | Tries ➡️ '+(R.tr??hh(x)%3))+L('Resp. Time',(R.rt||'--')+'s')+L('Checked by',$('#by').value||'@UNKNOWN')+L('Membership',cap().n+(CUR?' · '+CUR.k:''),cr?'ok':'m')+L('Luhn',luhn(x)?'Valid ✅':'Invalid ❌',luhn(x)?'ok':'no');
+ O.innerHTML=s}
+O.onclick=e=>{if(e.target.id=='rv'){REV=!REV;paint()}};
+function hints(){const x=D(N.value),lh=$('#lh');
+ lh.innerHTML=x?`Luhn: <span class="${luhn(x)?'ok':'no'}">${luhn(x)?'VÁLIDO ✅':'INVÁLIDO ❌'}</span> · ${x.length} dígitos · ${brand(x)}`:'Luhn: --';
+ const p=pdate(E.value),eh=$('#eh');
+ if(!p)eh.textContent='Vence: usa MM|AA o MM|AAAA';
+ else{const dd=Math.ceil((new Date(p.y,p.m,0)-new Date())/864e5);
+  eh.innerHTML=dd<0?`Vence: <span class=no>${p.m}/${p.y} · expirada</span>`:`Vence: <span class=ok>${p.m}/${p.y} · ${dd}d restantes</span>`}}
+N.oninput=()=>{const v=D(N.value).slice(0,19);N.value=v.replace(/(.{4})/g,'$1 ').trim();hints()};
+E.oninput=V.oninput=hints;
+let S=[0,0,0];const st=()=>{S.forEach((v,i)=>$('#t'+(i+1)).textContent=v);$('#t4').textContent=(S[0]?Math.round(S[1]/S[0]*100):0)+'%'};
+$('#cc').innerHTML='<option value=A>🌎 AUTO (según BIN)</option>'+Object.keys(REG).sort().map(k=>`<option value="${k}">${fl(k)} ${CN[k]}</option>`).join('');
+
+/* ══ 6. ACCIONES ══ */
+$('#go').onclick=async()=>{if(BUSY)return;const c=cap();
+ if(c.checks>0&&qn()>=c.checks)return toast(`🔒 límite diario: ${c.checks} checks · pide upgrade`,'no');
+ if(CUR.maxUses&&CUR.uses>=CUR.maxUses)return toast(`🔒 key agotada: ${CUR.uses}/${CUR.maxUses} checks`,'no');
+ BUSY=1;qUse().n++;CUR.uses++;topbar();save();
+ await run();LAST.rt=((performance.now()-T0)/1000).toFixed(1);paint();
+ S[0]++;LAST.st?S[1]++:S[2]++;st();
+ HIST.push({d:today(),by:$('#by').value,card:D(N.value),gw:LAST.gw,plan:LAST.plan,cyc:LAST.cyc,status:LAST.st?'APPROVED':'DECLINED',total:LAST.tot||'',ref:LAST.ref||'',key:CUR.k});
+ BUSY=0;ADMO&&aStats()};
+$('#sk').onclick=()=>skip=1;
+$('#gd').onclick=()=>{const pool=BIN.map(r=>r[0]).concat(['4','5','51','22','6','35','60']);
+ let b=pool[Math.random()*pool.length|0];while(b.length<15)b+=Math.random()*10|0;
+ b=b.slice(0,15)+cd(b.slice(0,15));N.value=b.replace(/(.{4})/g,'$1 ').trim();
+ const y=new Date().getFullYear(),m=new Date().getMonth()+1+(Math.random()*36|0);
+ E.value=String(((m-1)%12)+1).padStart(2,'0')+'|'+(y+((m-1)/12|0));V.value=100+Math.random()*899|0;hints();$('#go').click()};
+$('#ms').onclick=()=>{const c=cap(),lim=Math.min(G.options.length,c.gw);let ok=0,r='<table><tr><th>Sitio</th><th>Total</th><th>Status</th></tr>';
+ for(let i=0;i<lim;i++){const a=analyze(i);a.st&&ok++;
+  r+=a.st?`<tr><td>${a.gw}</td><td>$${a.tot.toFixed(2)}</td><td class=ok>APPROVED ✅</td></tr>`:`<tr><td>${a.gw}</td><td>--</td><td class=no>${a.msg}</td></tr>`}
+ $('#tb').innerHTML=r+`</table><div class=mini style="margin-top:8px">Aprobada en ${ok}/${lim} sitios${c.gw<G.options.length?` · 🔒 ${G.options.length-c.gw} bloqueados por tu plan`:''}</div>`};
+$('#cp').onclick=()=>navigator.clipboard.writeText(O.innerText).then(()=>{$('#cp').textContent='✅ Copiado';setTimeout(()=>$('#cp').textContent='📋 Copiar',1200)});
+$('#csv').onclick=()=>{if(!HIST.length)return toast('sin datos todavía · corre un check','m');
+ const h='fecha,checked_by,tarjeta,gateway,plan,ciclo,status,total,ref,key\n';
+ dl('neon-checks.csv',h+HIST.map(r=>[r.d,r.by,r.card,r.gw,r.plan,r.cyc,r.status,r.total,r.ref,r.key].join(',')).join('\n'),'text/csv')};
+
+/* ══ 7. GATE ══ */
+$('#ki').oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);e.target.value=v.replace(/(.{4})(?=.)/g,'$1-')};
+function tryKey(){const v=$('#ki').value;if(!v)return $('#ge').textContent='escribe tu key';
+ const r=login(v);if(!r.ok)return $('#ge').textContent='✖ '+r.msg;
+ $('#ge').textContent='';enter();toast('✦ '+(r.r.owner||'bienvenido')+' · '+cap().n+' activo','ok')}
+function login(v){const r=find(v);if(!r)return{ok:0,msg:'key no encontrada'};
+ const s=state(r);if(s==='revoked')return{ok:0,msg:'key revocada por el admin'};
+ if(s==='expired')return{ok:0,msg:'key expirada · pide renovación'};
+ if(r.maxUses&&r.uses>=r.maxUses)return{ok:0,msg:'key agotada ('+r.uses+'/'+r.maxUses+')'};
+ CUR=r;localStorage.setItem('nccp.sess.v2',r.k);return{ok:1,r}}
+$('#act').onclick=tryKey;
+$('#ki').onkeydown=e=>e.key=='Enter'&&tryKey();
+$('#seed').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){$('#ki').value=k;tryKey()}};
+$('#outBtn').onclick=()=>{localStorage.removeItem('nccp.sess.v2');CUR=null;gate();$('#ki').value=''};
+$('#planPill').onclick=()=>{plGrid();$('#plm').hidden=0};
+$('#plc').onclick=()=>$('#plm').hidden=1;
+
+/* ══ 8. ADMIN ══ */
+$('#admBtn').onclick=$('#ga').onclick=()=>{$('#adm').hidden=0;$('#apanel').hidden=!ADMO;$('#alog').hidden=ADMO;if(ADMO)aAll()};
+$('#aclose').onclick=()=>$('#adm').hidden=1;
+$('#ain').onclick=()=>{const v=$('#apw').value;
+ if(hp(v)!==CFG.pw)return $('#ae').textContent='✖ password incorrecta';
+ ADMO=1;$('#apanel').hidden=0;$('#alog').hidden=1;$('#apw').value='';$('#ae').textContent='';$('#npre').value=CFG.prefix;$('#nmu').value=CFG.maxUses||0;aAll()};
+$('#apw').onkeydown=e=>e.key=='Enter'&&$('#ain').click();
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){['#adm','#plm'].forEach(s=>{const o=$(s);o.hidden&&!o.hasAttribute('hidden')||(o.hidden=1)})}});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ ['gen','keys','set'].forEach(t=>$('#tab-'+t).hidden=t!=b.dataset.t)});
+
+function aStats(){const k=DATA.keys,sw=s=>k.filter(r=>state(r)===s).length,tn=Object.values(DATA.usage).filter(u=>u.d===today()).reduce((a,u)=>a+u.n,0);
+ $('#acards').innerHTML=[['KEYS',k.length],['ACTIVAS',sw('active')],['EXPIRADAS',sw('expired')],['REVOCADAS',sw('revoked')],['CHECKS HOY',tn],['PRO+ELITE',k.filter(r=>r.plan=='pro'||r.plan=='elite').length]].map(a=>`<div><b>${a[1]}</b><span>${a[0]}</span></div>`).join('')}
+const STC={active:'#3f9',expired:'#fc6',revoked:'#f5a'};
+function aKeys(){const q=$('#fq').value.trim().toLowerCase(),fp=$('#fp').value,fs=$('#fs').value;
+ const rows=DATA.keys.filter(r=>(!q||canon(r.k).includes(canon(q))||(r.owner||'').toLowerCase().includes(q))&&(!fp||r.plan===fp)&&(!fs||state(r)===fs));
+ $('#ktbl').innerHTML=`<table><thead><tr><th>Key</th><th>Plan</th><th>Owner</th><th>Estado</th><th>Usos</th><th>Creada</th><th>Expira</th><th></th></tr></thead><tbody>`+
+  (rows.length?rows.map(r=>{const s=state(r);return `<tr><td style="color:#0ff">${r.k}</td><td style="color:${PLANS[r.plan].c}">${PLANS[r.plan].n}</td><td>${r.owner||'--'}</td><td style="color:${STC[s]}">${s}</td><td>${r.uses}${r.maxUses?'/'+r.maxUses:''}</td><td>${new Date(r.created).toISOString().slice(0,10)}</td><td>${r.expires?new Date(r.expires).toISOString().slice(0,10):'∞'}</td>
+  <td class=acts><button data-a=cp data-k="${r.k}">📋</button><button data-a=ex data-k="${r.k}">+30d</button><button data-a=st data-k="${r.k}">${s=='revoked'?'✔':'🚫'}</button><button data-a=ow data-k="${r.k}">✏️</button><button class=d data-a=del data-k="${r.k}">🗑</button></td></tr>`}).join('')
+  :'<tr><td colspan=8 style="padding:16px;color:#9ab">sin resultados</td></tr>')+'</tbody></table>'}
+const aAll=()=>{aStats();aKeys();$('#sinfo').innerHTML=`storage: <span style=color:#0ff>${Store===LS?'localStorage':'REST API'}</span> · keys: ${DATA.keys.length} · password: <b>hash</b>`};
+$('#ktbl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=find(b.dataset.k);if(!r)return;const a=b.dataset.a;
+ if(a=='cp')navigator.clipboard.writeText(r.k);
+ if(a=='ex'){const base=Math.max(Date.now(),r.expires||0);r.expires=base+30*DAY;r.status='active';toastEx('⏳ +30 días')}
+ if(a=='st')r.status=r.status=='revoked'?'active':'revoked';
+ if(a=='ow'){const v=prompt('Owner / nota:',r.owner||'');if(v!==null)r.owner=v.trim()}
+ if(a=='del'&&confirm('Borrar '+r.k+' ?')){DATA.keys.splice(DATA.keys.indexOf(r),1);delete DATA.usage[r.k];if(CUR&&CUR.k==r.k){CUR=null;localStorage.removeItem('nccp.sess.v2');gate()}}
+ if(a=='ex')toastEx('+30 días · nueva expiración '+(r.expires?new Date(r.expires).toISOString().slice(0,10):'∞'));
+ await save();aAll()};
+const toastEx=m=>{const s=$('#ae');s.style.color='#3f9';s.textContent='✔ '+m;setTimeout(()=>{s.textContent='';s.color='#f5a'},2200)};
+['#fq','#fp','#fs'].forEach(s=>$(s).oninput=aKeys);
+$('#ggo').onclick=async()=>{const n=+$('#gq').value,p=$('#gp').value,d=+$('#gdy').value,pre=$('#gpre').value,own=$('#gown').value.trim();
+ const made=[];for(let i=0;i<n;i++)made.push(mkKey(p,own,d,pre));
+ DATA.keys.unshift(...made);await save();aAll();
+ $('#gout').innerHTML=`<span class=m># ${made.length} × ${PLANS[p].n} · ${d<0?'vitalicia':d+' días'} · ${own||'sin owner'}</span>\n`+made.map(r=>r.k).join('\n');
+ $('#gcp').dataset.l=made.map(r=>r.k).join('\n')};
+$('#gcp').onclick=e=>{const t=e.target.dataset.l;if(!t)return toast('genera keys primero','m');
+ navigator.clipboard.writeText(t).then(()=>{$('#gcp').textContent='✅ Copiado';setTimeout(()=>$('#gcp').textContent='📋 Copiar',1200)})};
+$('#gdwn').onclick=e=>{const t=e.target.dataset.l;if(!t)return;dl('keys.csv','key,plan,owner,expira\n'+t.split('\n').map(k=>k+',,').join('\n'),'text/csv')};
+$('#rex').onclick=async()=>{const before=DATA.keys.length;DATA.keys=DATA.keys.filter(r=>state(r)!=='revoked');await save();aAll();toast(`🧹 ${before-DATA.keys.length} revocadas eliminadas`,'ok')};
+const kcsv=()=>'key,plan,owner,status,uses,maxUses,creada,expira\n'+DATA.keys.map(r=>[r.k,PLANS[r.plan].n,r.owner,state(r),r.uses,r.maxUses,new Date(r.created).toISOString().slice(0,10),r.expires?new Date(r.expires).toISOString().slice(0,10):''].join(',')).join('\n');
+$('#expc').onclick=()=>dl('keys.csv',kcsv(),'text/csv');
+$('#expj').onclick=()=>dl('keys.json',JSON.stringify(DATA,null,1),'application/json');
+$('#sset').onclick=async()=>{const v=$('#npw').value;if(v)CFG.pw=hp(v);
+ CFG.prefix=($('#npre').value||'NCCP').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)||'NCCP';
+ CFG.maxUses=Math.max(0,+$('#nmu').value||0);$('#gpre').value=CFG.prefix;
+ await savecfg();await save();aAll();toast('⚙ ajustes guardados','ok')};
+$('#sdemo').onclick=async()=>{DATA.keys.unshift(mkKey('life','@UNRESTRICTED',-1),mkKey('pro','demo',30),mkKey('elite','demo',90),mkKey('trial','demo',7));await save();aAll();gate()};
+$('#sreset').onclick=async()=>{if(!confirm('Reset total: borra keys y uso'))return;DATA={keys:[],usage:{}};await save();CUR=null;localStorage.removeItem('nccp.sess.v2');gate();aAll()};
+
+/* ══ 9. BOOT ══ */
+(async()=>{
+ CFG=await Store.cfg();if(!CFG){CFG={pw:hp('neon'),prefix:'NCCP',maxUses:0};await savecfg()}
+ DATA=await Store.load();
+ if(!DATA||!DATA.keys){DATA={keys:[],usage:{}};DATA.keys.push(mkKey('life','@UNRESTRICTED',-1),mkKey('pro','demo',30),mkKey('trial','demo',7));await save()}
+ DATA.usage=DATA.usage||{};
+ const s=localStorage.getItem('nccp.sess.v2'),r=s&&find(s);
+ if(r&&state(r)=='active'&&!(r.maxUses&&r.uses>=r.maxUses)){CUR=r;N.value='4466 2106 0173 3367';E.value='10|2031';V.value='389';hints();LAST=analyze(-1);paint();enter()}
+ else{gate();N.value='4466 2106 0173 3367';E.value='10|2031';V.value='389';hints();LAST=analyze(-1);paint();applyPlan()}
+})();
+</script></body></html>
